@@ -1,4 +1,40 @@
-# HyperGrid lunar city and battery simulation
+# HyperGrid — Lunar Microgrid Simulation and Synthetic Data Platform
+
+## Engineering overview
+
+A Python research platform for configurable lunar multi-microgrid experiments and auditable synthetic datasets. Built for FIU research in a NASA lunar-city proposal/modeling context. The portable runtime uses only the Python standard library.
+
+**Implementation:** Seven configurable microgrids and five storage families; resource/electrical coupling; JSON checkpoints with prefix verification and OS writer locks; checksummed JSONL, CSV and Excel exports.
+
+**Evidence reviewed on 2026-11-28:** The recorded 24-hour mission workload generated **66,240 component-table records in 3.68 seconds median across three local runs**. **18 pvlib/SciPy numerical reference cases** met their stated **1% error criteria**. A separate battery/PWM workload produced **600,001 samples** and a **110,817,038-byte workbook**, with roughly **213 seconds median simulation time** and **111.38 seconds export time**. These workloads and timings must not be combined.
+
+**Scope and attribution:** Illustrative model parameters, not physically calibrated lunar hardware. Numerical solver agreement is scoped to the stated cases. No NASA employment, funding, endorsement, commercial-tool parity or flight certification is claimed.
+
+### Architecture at a glance
+
+```mermaid
+flowchart LR
+  UI[Browser configuration] --> API[Python city_server]
+  API --> M[Mission or coupled solver]
+  CLI[CLI configurations] --> M
+  M --> CP[Checkpoints and SHA256]
+  M --> J[Authoritative JSONL]
+  J --> X[Validated CSV and XLSX]
+```
+
+### Start and verify
+
+The detailed setup, prerequisites, screenshots, historical verification and platform-specific instructions below remain authoritative. Quick entry points:
+
+```sh
+python city_server.py
+```
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+---
 
 ## Lunar-city research platform
 
